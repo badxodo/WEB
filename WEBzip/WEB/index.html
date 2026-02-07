@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Julia Niel Bulalaque</title>
+  <link rel="icon" type="image/png" href="resources/logo_pure_white_bg.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', Helvetica, Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .bg-section {
+      background: linear-gradient(135deg, #f6f2ec 0%, #e8dcc0 100%);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      50% { transform: translateY(8px); }
+    }
+
+    .animate-fadeUp { animation: fadeUp 1.0s ease forwards; }
+    .animate-fadeUp-delay-1 { opacity: 0; animation: fadeUp 1.0s ease forwards; animation-delay: 0.3s; }
+    .animate-fadeUp-delay-2 { opacity: 0; animation: fadeUp 1.0s ease forwards; animation-delay: 0.6s; }
+    .animate-fadeUp-delay-3 { opacity: 0; animation: fadeUp 1.0s ease forwards; animation-delay: 0.9s; }
+    .animate-bounce-custom { animation: bounce 1.5s infinite; }
+
+    .wavy-underline {
+      border-bottom: 2px solid #111;
+      text-decoration-style: wavy;
+    }
+
+    .btn-primary {
+      background: #111;
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 2px solid #111;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: #111;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .logo { height: 45px; width: auto; object-fit: contain; }
+
+    nav a {
+      position: relative;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #111;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    nav a.active { font-weight: 600; }
+
+    /* MEDIA QUERIES FOR TRUE RESPONSIVENESS */
+
+    /* Mobile (Up to 767px) */
+    @media (max-width: 767px) {
+      .header-container {
+        flex-direction: column !important;
+        padding: 10px !important;
+        gap: 10px;
+      }
+      nav {
+        gap: 15px !important;
+      }
+      nav a {
+        font-size: 13px !important;
+      }
+      .talk-btn { display: none !important; }
+      
+      h1 { font-size: 45px !important; }
+      #home p:first-child { font-size: 20px !important; }
+      #home p:nth-child(3) { font-size: 16px !important; }
+    }
+
+    /* Tablet (768px to 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .header-container {
+        padding: 15px 30px !important;
+      }
+      h1 { font-size: 80px !important; }
+      nav { gap: 20px !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-[#f6f2ec] overflow-x-hidden">
+
+<header class="fixed w-full top-0 left-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+  <div class="header-container flex justify-between items-center px-[60px] py-[15px]">
+    <img src="resources/logo_pure_white_bg.png" alt="Logo" class="logo">
+
+    <nav class="flex gap-[30px] items-center">
+      <a href="#home" class="no-underline text-[#111]">Home</a>
+      <a href="#about" class="no-underline text-[#111]">About</a>
+      <a href="#projects" class="no-underline text-[#111]">Projects</a>
+      <a href="#contact" class="no-underline text-[#111]">Contact</a>
+    </nav>
+
+    <a href="#contact" class="talk-btn wavy-underline text-sm no-underline text-[#111] font-medium hidden lg:block">Let's Talk</a>
+  </div>
+</header>
+
+<section id="home" class="min-h-screen bg-section flex flex-col justify-center items-center text-center px-6 pt-[100px]">
+  <p class="text-[32px] font-semibold mb-[18px] animate-fadeUp">
+    Hi there, I'm
+  </p>
+  <h1 class="text-[150px] font-bold uppercase leading-[1.05] animate-fadeUp-delay-1">
+    Julia Niel <br> Bulalaque
+  </h1>
+  <p class="text-[24px] font-semibold uppercase mt-6 tracking-[1.5px] animate-fadeUp-delay-2">
+    A Third Year Student, BSIT 602
+  </p>
+  <a href="#contact" class="btn-primary mt-[50px] animate-fadeUp-delay-3">
+    Swing by to chat
+  </a>
+  <div class="mt-[50px] text-[32px] animate-bounce-custom cursor-pointer" onclick="scrollToNext()">
+    ↓
+  </div>
+</section>
+
+<section id="about" class="min-h-screen bg-section px-6 md:px-[60px] py-[120px]">
+  <div class="max-w-[1200px] mx-auto">
+    <h2 class="text-[40px] md:text-[60px] font-bold mb-[60px] text-center">About Me</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-[40px] lg:gap-[80px] items-center">
+      <div class="order-2 md:order-1">
+        <h3 class="text-[28px] md:text-[32px] font-semibold mb-[20px]">Hello! I'm Julia Niel</h3>
+        <p class="text-[16px] md:text-[18px] leading-relaxed mb-[20px]">
+          I'm a passionate third-year BSIT student with a love for creating digital experiences. 
+          Currently exploring the world of web development, design, and technology.
+        </p>
+        <div class="flex flex-wrap gap-[10px] mt-[20px]">
+          <span class="bg-white px-[15px] py-[8px] rounded-full text-xs shadow-sm font-medium border border-gray-100">HTML/CSS</span>
+          <span class="bg-white px-[15px] py-[8px] rounded-full text-xs shadow-sm font-medium border border-gray-100">JavaScript</span>
+          <span class="bg-white px-[15px] py-[8px] rounded-full text-xs shadow-sm font-medium border border-gray-100">Web Design</span>
+          <span class="bg-white px-[15px] py-[8px] rounded-full text-xs shadow-sm font-medium border border-gray-100">Problem Solving</span>
+        </div>
+      </div>
+      <div class="flex justify-center order-1 md:order-2">
+        <div class="w-full max-w-[300px] aspect-square md:max-w-[400px] bg-white/50 rounded-2xl border-4 border-white shadow-xl flex items-center justify-center">
+          <p class="text-[18px] font-medium text-gray-400">Photo Coming Soon</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="py-[120px] bg-white/30 px-6">
+    <div class="max-w-[1200px] mx-auto text-center">
+        <h2 class="text-[40px] font-bold mb-10">Featured Projects</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="w-full h-48 bg-gray-200 rounded-xl mb-4"></div>
+                <h4 class="font-bold text-xl mb-2">Project One</h4>
+                <p class="text-sm text-gray-600">Short description of your cool work.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="w-full h-48 bg-gray-200 rounded-xl mb-4"></div>
+                <h4 class="font-bold text-xl mb-2">Project Two</h4>
+                <p class="text-sm text-gray-600">Short description of your cool work.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="w-full h-48 bg-gray-200 rounded-xl mb-4"></div>
+                <h4 class="font-bold text-xl mb-2">Project Three</h4>
+                <p class="text-sm text-gray-600">Short description of your cool work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="min-h-screen bg-section px-4 md:px-[60px] py-[120px] flex items-center justify-center">
+  <div class="max-w-[1000px] w-full bg-white/90 backdrop-blur-sm rounded-[20px] md:rounded-[30px] p-6 md:p-[60px] shadow-2xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[80px]">
+      <div>
+        <h2 class="text-[32px] md:text-[48px] font-bold mb-[30px] leading-tight text-center lg:text-left">Get in Touch!</h2>
+        <div class="space-y-[25px]">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider mb-[5px] text-gray-400">EMAIL</p>
+            <a href="mailto:julianielbulalaque12@gmail.com" class="text-[16px] md:text-[18px] hover:opacity-70 transition-opacity block font-semibold break-all">julianielbulalaque12@gmail.com</a>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider mb-[5px] text-gray-400">LOCATION</p>
+            <p class="text-[18px]">Davao, Philippines</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider mb-[5px] text-gray-400">SOCIAL</p>
+            <div class="flex gap-[20px] text-[16px]">
+              <a href="https://github.com/julianielbulalaque" target="_blank" class="hover:underline font-medium">GitHub</a>
+              <a href="https://instagram.com/julianielbulalaque" target="_blank" class="hover:underline font-medium">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <form class="space-y-[15px]" onsubmit="handleFormSubmit(event)">
+          <input type="text" required class="w-full p-[14px] border border-gray-200 rounded-[12px] focus:border-black outline-none transition-all" placeholder="Name">
+          <input type="email" required class="w-full p-[14px] border border-gray-200 rounded-[12px] focus:border-black outline-none transition-all" placeholder="Email">
+          <textarea rows="4" required class="w-full p-[14px] border border-gray-200 rounded-[12px] focus:border-black outline-none transition-all resize-none" placeholder="Message"></textarea>
+          <button type="submit" class="w-full bg-[#111] text-white py-[16px] rounded-full font-medium hover:bg-gray-800 transition-colors">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[#111] text-[#f6f2ec]/60 px-6 py-[40px]">
+  <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+    <p class="text-xs">© 2024. Julia Niel Bulalaque</p>
+    <p class="text-xs">Third Year BSIT - 602</p>
+  </div>
+</footer>
+
+<script>
+  function scrollToNext() {
+    document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function handleFormSubmit(event) {
+    event.preventDefault();
+    alert("Message sent! Thanks Julia.");
+    event.target.reset();
+  }
+
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (pageYOffset >= sectionTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
